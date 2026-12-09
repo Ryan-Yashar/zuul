@@ -1,3 +1,5 @@
+#include "../include/Item.h"
+
 Item::Item(const char* name, int id, int type, int damage, const char* description) : id(id), type(type), damage(damage) {
   strncpy(this->name, name, 50);
   strncpy(this->description, description, 200);

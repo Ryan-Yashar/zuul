@@ -1,2 +1,3 @@
-#include "Room.h"
-Room::Room(int id, map<int, int> exits, vector<Item> items) : id(id), exits(exits), items(items) {}
+#include "../include/Room.h"
+
+Room::Room(int id, coord loc, Item item, Enemy enemy, int gold) : id(id), loc(loc), item(item), enemy(enemy), gold(gold) {}

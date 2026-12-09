@@ -1,4 +1,4 @@
-#pragma once;
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -8,5 +8,6 @@
 #include <functional>
 #include <utility>
 #include <random>
+#include <cstring>
 
 using namespace std;
