@@ -17,70 +17,30 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
-bool verifyCorrect(char* valuetoprint, bool isAdding) {
+int fixedPrompt(const char* message, vector<const char*> allowable) {
+  int max = 0;
+  bool found = false;
+  int id = 0;
+  for (const char* item : allowable) {
+    if (strlen(item) > max) {
+      max = strlen(item);
+    }
+  }
+  char* buffer;
   while (true) {
-    char correct;
-    while (correct != 'y' && correct != 'n') {
-      if (isAdding) {
-        cout << "Is \"" << valuetoprint << "\" correct? (y/n)";
-      } else {
-        cout << "Do you want to delete these items? (y/n)";
-      }
-      cin.get(correct);
-      if (correct != '\n') {
-        while (cin.get() != '\n') {}
-      }
-      if (correct == 'y') {
-        return true;
-      } else if (correct == 'n') {
-        cout << "Retrying...\n";
-        return false;
-      } else {
-        cout << "You must enter y or n.\n";
-      }
+    cout << message;
+    get(buffer, max);
+    capitalizeInput(buffer);
+    found = false;
+    for (int id : allowable) {
+      if (!strcmp(buffer, allowable[id])) {
+        found = true;
+        break;
     }
-  }
-}
-//determines whether a value is positive int, positive float, or neither
-int numType(char* input) {
-  int dotcount = 0;
-  for (int i=0; input[i]!='\0'; i++) {
-    //is the input a numerical value
-    if (!('0' <= input[i] && '9' >= input[i])) {
-      //is it a dot
-      if (input[i] == '.') {
-        dotcount += 1;
-      } else {
-        return 0; //neither int nor float
-      }
-    }
-  }
-  if (dotcount == 0) {
-    return 1; //int
-  } else if (dotcount == 1) {
-    return 2; //is float
-  } else {
-    return 0; //neither int nor float
-  }
-}
-//input is where answer is sent, type is the type of media, attribute is the attribute of the item, allowedTypes is 0 if string, 1 if int, 2 if float
-void prompt(char* input, const char* type, const char* attribute, int allowedTypes) {
-  while (true) {
-    cout << "Enter the " << attribute << " of the " << type << ": ";
-    get(input, 51);
-    if (allowedTypes == 1) {
-      if (numType(input) != 1) {
-        cout << "Error - " << attribute << " must be a positive integer. Try again.\n";
-        continue;
-      }
-    } else if (allowedTypes == 2) {
-      if (numType(input) == 0) {
-        cout << "Error - " << attribute << " must be a positive float. Try again.\n";
-        continue;
-      }
-    }
-    if (verifyCorrect(input)) {
-      break;
+    if (found) {
+      return id;
+    } else {
+      cout << "Error: command not found. Try again.\n";
     }
   }
 }
