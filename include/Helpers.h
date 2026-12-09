@@ -14,3 +14,7 @@ int vecHas(const vector<T>& vec, T item) {
   }
   return -1;
 }
+void capitalizeInput(char* input);
+//gets string of n size from cin without blowing things up
+void get(char* buffer, size_t size);
+int fixedPrompt(const char* message, vector<const char*> allowable);
