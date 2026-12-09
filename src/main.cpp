@@ -6,6 +6,15 @@
 #include "../include/RNG.h"
 
 int main() {
+
+  /*
+  <<<BEGIN SUPERSECTION: GENERATE GAME WORLD>>>
+  */
+  
+  /*
+  ---SECTION: GENERATE ROOM CONTENTS---
+   */
+
   //get some randomness
   random_device rand;
   //set up generator
@@ -15,8 +24,12 @@ int main() {
   vector<int> enemyRooms = selectNRooms(generator, 7);
   vector<int> goldCounts = generateGold(generator);
 
+  /*
+  ---SECTION: INITIALIZE CLASS MEMBER LISTS---
+   */
+
   //name, id, type, damage, description
-  vector<Item> items = {
+  const vector<Item> items = {
     Item("Empty", -1, 0, 0, "Presumably doesn't exist."),
     Item("BigStick", 0, 0, 5, "Very sticky..."),
     Item("IronSword", 1, 0, 10, "Unlike Shield, can't be used as a plate."),
@@ -26,7 +39,7 @@ int main() {
     Item("HandGrenade", 5, 1, 1000, "Ends the game.")
   };
   //name, id, hp, damage, description
-  vector<Enemy> enemies = {
+  const vector<Enemy> enemies = {
     Enemy("Empty", -1, 0, 0, "Presumably doesn't exist."),
     Enemy("Zombie", 0, 25, 5, "Employed by BrainCorp to harvest your brain. Underpaid."),
     Enemy("Skeleton", 1, 25, 5, "The only difference between this and a Zombie is the helpful nametag this Skeleton wears."),
@@ -37,6 +50,11 @@ int main() {
     Enemy("Zombie", 0, 25, 5, "Employed by BrainCorp to harvest your brain. Underpaid.")
   };
   const int PLAYER_HP = 100;
+
+  /*
+  ---SECTION: GENERATE ROOM LOCATIONS---
+   */
+  
   vector<coord> rooms = {{0, 0}}; //start with only 1 room at 0, 0
   while (rooms.size() < 25) {
     rooms = generateRooms({{0, 0}}, generator);
@@ -50,7 +68,11 @@ int main() {
     Enemy enemy = (inVec = vecHas(enemyRooms, id)) != -1 ? enemies[inVec+2] : enemies[0];
     roomList.push_back(Room(id, rooms[id], item, enemy, goldCounts[id]));
   }
-  //end RNG calc
+
+  /*
+  <<<END SUPERSECTION: GENERATE GAME WORLD>>>
+   */
+  
   
   return 0;
 }
