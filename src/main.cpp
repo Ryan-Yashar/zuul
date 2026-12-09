@@ -5,6 +5,13 @@
 #include "../include/Room.h"
 #include "../include/RNG.h"
 
+//1=win, 0=loss
+bool fight(Enemy enemy, int health, vector<Item> inventory) {
+  cout << "A " << enemy.name << " appeared!";
+  while (true) {
+    cout << "What will you do? Options are 
+  }
+}
 int main() {
 
   /*
