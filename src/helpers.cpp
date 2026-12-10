@@ -4,6 +4,42 @@ using coord = pair<int, int>;
 coord operator+(const coord first, const coord second) {
   return {first.first+second.first, first.second+second.second};
 }
+//does not work with INT_MIN as this is greater magnitude than INT_MAX. but i don't plan to use INT_MIN
+void intToStr(char* buffer, int toStr) {
+  if (toStr == 0) {
+    buffer[0] = '0';
+    buffer[1] = '\0';
+    return;
+  }
+  bool sign = (toStr>0);
+  int len = 0;
+  int rem;
+  if (!sign) {
+    toStr = -toStr; //work with int's magnitude rather than actual value
+  }
+  //puts toStr into buffer but in reverse 
+  while (toStr != 0) {
+    rem = toStr % 10; //take last digit
+    len += 1;
+    buffer[len-1] = rem+'0';
+    toStr = (toStr-rem)/10;
+  }
+  if (!sign) {
+    len += 1;
+    buffer[len-1] = '-';
+  }
+  int right = len-1;
+  int left = 0;
+  char mid;
+  while (left<right) {
+    mid = buffer[left];
+    buffer[left] = buffer[right];
+    buffer[right] = mid;
+    left += 1;
+    right -= 1;
+  }
+  buffer[len] = '\0';
+}
 void capitalizeInput(char* input) {
   for (int i=0; input[i] != '\0'; i++) {
     if ('a' <= input[i] && 'z' >= input[i]) {
