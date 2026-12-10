@@ -20,7 +20,8 @@ bool fight(Enemy enemy, int& health, vector<Item> inventory) {
             maxDamage = item.damage
           }
         }
-        cout << "Attacked " << enemy.name << " for " << intToStr(maxDamage) "!\n";
+        char str[25];
+        cout << "Attacked " << enemy.name << " for " << intToStr(str, maxDamage) "!\n";
         break;
       case 1:
         vector<const char*> items;
