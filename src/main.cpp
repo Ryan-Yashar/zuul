@@ -24,11 +24,26 @@ bool fight(Enemy enemy, int& health, vector<Item> inventory) {
         cout << "Attacked " << enemy.name << " for " << intToStr(str, maxDamage) "!\n";
         break;
       case 1:
-        vector<const char*> items;
-        for (Item item : inventory) {
-          items.push_back(item.name);
+        //can we just remove cstrings
+        //like remove them from the language
+        
+        //very bad code coming up
+        char prompt[300] = "What item will you choose? You have \"";
+        vector<char*> items;
+        char charitems[10][20];
+        for (int id = 0; id<inventory.size(); id++) {
+          if (id != 0 && id == inventory.size()-1) {
+            strcat(prompt, "\", and \"");
+          } else if (id != 0) {
+            strcat(prompt, "\", \"");
+          }
+          strcat(prompt, inventory[id].name);
+          strcpy(charitems[id], inventory[id].name);
+          capitalizeInput(charitems[id]);
+          items.push_back(charitems[id]);
         }
-        int choice = fixedPrompt(); //next session add list of items
+        strcat(prompt, "\".\n\0");
+        int choice = fixedPrompt(prompt, items);
         break;
       case 2:
         break;
