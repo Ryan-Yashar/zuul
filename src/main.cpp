@@ -6,10 +6,32 @@
 #include "../include/RNG.h"
 
 //1=win, 0=loss
-bool fight(Enemy enemy, int health, vector<Item> inventory) {
+bool fight(Enemy enemy, int& health, vector<Item> inventory) {
+  int enemyHealth;
+  int choice;
+  vector<const char*> actions = {"ATTACK", "ITEM", "INSPECT", "RUN"};
   cout << "A " << enemy.name << " appeared!";
   while (true) {
-    cout << "What will you do? Options are 
+    switch(fixedPrompt("What will you do? Valid options are \"Attack\", \"Item\", \"Inspect\", and \"Run\".\n", actions)) {
+      case 0:
+        int maxDamage = 0;
+        for (Item item: inventory) {
+          if (item.type == 0 && item.damage > maxDamage) {
+            maxDamage = item.damage
+          }
+        }
+        cout << "Attacked " << enemy.name << " for " << intToStr(maxDamage) "!\n";
+        break;
+      case 1:
+        vector<const char*> items;
+        for (Item item : inventory) {
+          items.push_back(item.name);
+        }
+        int choice = fixedPrompt(); //next session add list of items
+        break;
+      case 2:
+        break;
+      case 3:
   }
 }
 int main() {
