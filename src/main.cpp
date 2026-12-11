@@ -10,6 +10,7 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   int choice;
   vector<const char*> actions = {"ATTACK", "ITEM", "INSPECT", "RUN"};
   cout << "A " << enemy.name << " appeared!";
+  bool foundShield;
   while (true) {
     //YOUR TURN
     switch(fixedPrompt("What will you do? ", actions, {}).second) {
@@ -55,10 +56,20 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   char str[10];
   intToStr(str, enemy.damage);
   cout << enemy.name << " attacked you for " << str << " damage!";
-  /*
-  TO DO: check if user has id 2 (shield) in their inventory, if so do min(damage-shielddef, min(0,damage)) instead of plain damage, and cout message
-  */
-  health -= enemy.damage;
+  foundShield = false;
+  for (Item item : inventory) {
+    if (item.id == 2) {
+      foundShield = true;
+      break;
+    }
+  }
+  if (foundShield) {
+    intToStr(str, min(enemy.damage-3, min(0, enemy.damage)));
+    cout << "Shield blocked " << str << " damage!";
+    health -= min(enemy.damage-3, min(0, enemy.damage));
+  } else {
+    health -= enemy.damage;
+  }
   if (health < 1) {
     return 0;
   }
