@@ -6,12 +6,12 @@
 #include "../include/RNG.h"
 
 //1=win, 0=loss
-bool fight(Enemy enemy, int& health, vector<Item> inventory) {
-  int enemyHealth;
+bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   int choice;
   vector<const char*> actions = {"ATTACK", "ITEM", "INSPECT", "RUN"};
   cout << "A " << enemy.name << " appeared!";
   while (true) {
+    //YOUR TURN
     switch(fixedPrompt("What will you do? Valid options are \"Attack\", \"Item\", \"Inspect\", and \"Run\".\n", actions)) {
       case 0:
         int maxDamage = 0;
@@ -21,7 +21,9 @@ bool fight(Enemy enemy, int& health, vector<Item> inventory) {
           }
         }
         char str[25];
-        cout << "Attacked " << enemy.name << " for " << intToStr(str, maxDamage) "!\n";
+        intToStr(str, maxDamage);
+        cout << "Attacked " << enemy.name << " for " << str << " damage!\n";
+        enemy.health -= maxDamage;
         break;
       case 1:
         //can we just remove cstrings
@@ -42,12 +44,41 @@ bool fight(Enemy enemy, int& health, vector<Item> inventory) {
           capitalizeInput(charitems[id]);
           items.push_back(charitems[id]);
         }
-        strcat(prompt, "\".\n\0");
+        strcat(prompt, "\".\n");
+        //end very bad code
+        char str[25];
         int choice = fixedPrompt(prompt, items);
+        if (inventory[choice].type != 1) {
+          cout << "You looked at the " << inventory[choice].name << ". Nothing happened.\n";
+        } else {
+          intToStr(str, -inventory[choice].damage);
+          cout << "You used the " << inventory[choice].name << ", healing you for " << str << "health points!\n";
+          health -= inventory[choice].damage;
+          if (health > 100) {
+            health = 100;
+          }
+          inventory.pop(choice);
+        }
         break;
       case 2:
+        cout << enemy.name << ". " << enemy.description << "\n";
         break;
       case 3:
+        cout << "You tried running. You ran in place for 30 seconds. Exercise improved by 1 point!\n...unfortunately this game doesn't track your fitness.";
+        break;
+  }
+  if (health < 1) {
+    return 0;
+  } else if (enemy.health < 1) {
+    return 1;
+  }
+  //OPPONENT TURN
+  char str[10];
+  intToStr(str, enemy.damage);
+  cout << enemy.name << " attacked you for " << str << " damage!";
+  health -= enemy.damage;
+  if (health < 1) {
+    return 0;
   }
 }
 int main() {
