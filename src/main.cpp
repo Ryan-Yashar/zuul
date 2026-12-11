@@ -61,28 +61,43 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   }
 }
 //returns a list of the ids of all currently reachable rooms
-vector<int> roomsinone(vector<coord> roomList, coord currentRoom) {
+vector<int> roomsinone(vector<Room> roomList, coord currentRoom) {
   vector<coord> dirs = {{0,1}, {1,0}, {-1,0}, {0,-1}};
   coord currentDir;
   vector<int> ret = {};
   for (coord dir : dirs) {
     currentDir = currentRoom+dir;
     for (int id = 0; id<roomList.size(); id++) {
-      if (roomList[id] == currentDir) {
+      if (roomList[id].loc == currentDir) {
         ret.push_back(id);
         break;
       }
+    }
   }
   return ret;
 }
-//returns the distance from 0 of the furthest room
-int distance(vector<coord> roomList) {
+//returns the furthest room's id
+int furthest(vector<Room> roomList) {
   vector<pair<coord, int>> oldqueue;
-  vector<pair<coord, int>> newqueue = {0, 0};
-  while (true) {
+  vector<pair<coord, int>> newqueue = {{{0, 0}, 0}};
+  pair<coord, int> currentMax = {{0, 0}, 0};
+  vector<coord> searchedRooms = {{0, 0}};
+  while (newqueue.size()>0) {
     oldqueue = newqueue;
-    //uuuu
+    newqueue = {};
+    for (int current = 0; current<oldqueue.size(); current++) {
+      for (int id : roomsinone(roomList, oldqueue[current].first)) {
+        if (vecHas(searchedRooms, roomList[id].loc) == -1) {
+          searchedRooms.push_back(roomList[id].loc);
+          newqueue.push_back({roomList[id].loc, oldqueue[current].second+1});
+          if (oldqueue[current].second+1>currentMax.second) {
+            currentMax = {roomList[id].loc, oldqueue[current].second+1};
+          }
+        }
+      }
+    }
   }
+  return vecHas(roomList, currentMax.first);
 }
 int main() {
 
@@ -155,7 +170,7 @@ int main() {
   ---SECTION: CREATE EXIT--
     */
 
-  
+  roomList[furthest(roomList)].door = true;
   
   /*
   <<<END SUPERSECTION: GENERATE GAME WORLD>>>
