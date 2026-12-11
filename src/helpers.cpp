@@ -4,6 +4,13 @@ using coord = pair<int, int>;
 coord operator+(const coord first, const coord second) {
   return {first.first+second.first, first.second+second.second};
 }
+int min(int first, int second) {
+  if (first < second) {
+    return first;
+  } else {
+    return second;
+  }
+}
 //does not work with INT_MIN as this is greater magnitude than INT_MAX. but i don't plan to use INT_MIN
 void intToStr(char* buffer, int toStr) {
   if (toStr == 0) {
