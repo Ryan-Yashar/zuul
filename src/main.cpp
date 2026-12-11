@@ -12,7 +12,7 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   cout << "A " << enemy.name << " appeared!";
   while (true) {
     //YOUR TURN
-    switch(fixedPrompt("What will you do? Valid options are \"Attack\", \"Item\", \"Inspect\", and \"Run\".\n", actions)) {
+    switch(fixedPrompt("What will you do? ", actions, {}).second) {
       case 0:
         int maxDamage = 0;
         for (Item item: inventory) {
@@ -26,28 +26,7 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
         enemy.health -= maxDamage;
         break;
       case 1:
-        //can we just remove cstrings
-        //like remove them from the language
-        
-        //very bad code coming up
-        char prompt[300] = "What item will you choose? You have \"";
-        vector<char*> items;
-        char charitems[10][20];
-        for (int id = 0; id<inventory.size(); id++) {
-          if (id != 0 && id == inventory.size()-1) {
-            strcat(prompt, "\", and \"");
-          } else if (id != 0) {
-            strcat(prompt, "\", \"");
-          }
-          strcat(prompt, inventory[id].name);
-          strcpy(charitems[id], inventory[id].name);
-          capitalizeInput(charitems[id]);
-          items.push_back(charitems[id]);
-        }
-        strcat(prompt, "\".\n");
-        //end very bad code
-        char str[25];
-        int choice = fixedPrompt(prompt, items);
+        int choice = fixedPrompt("What item will you choose? ", {}, inventory).second;
         if (inventory[choice].type != 1) {
           cout << "You looked at the " << inventory[choice].name << ". Nothing happened.\n";
         } else {
@@ -149,6 +128,8 @@ int main() {
   <<<END SUPERSECTION: GENERATE GAME WORLD>>>
    */
   
-  
+  /*
+  <<<BEGIN SUPERSECTION: PROMPT FOR USER TURN>>>
+   */
   return 0;
 }
