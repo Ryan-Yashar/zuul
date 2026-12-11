@@ -53,6 +53,20 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
+void itemsInList(const char* description, vector<Item> itemsList) {
+  cout << description;
+  for (int id = 0; id<itemsList.size(); id++) {
+    if (id == itemsList.size()-1) {
+      if (itemsList.size() == 1) {
+        cout << "\"" << itemsList[id].name << "\".";
+      } else {
+        cout << "and \"" << itemsList[id].name << "\".";
+      }
+    } else {
+      cout << "\"" << itemsList[id].name << "\", ";
+    }
+  }
+}
 //returns which vec to draw the return from and what the loc in the vec is
 pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
   while (true) {
@@ -77,18 +91,7 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
       if (allowableWords.size()>0) {
         cout << " ";
       }
-      cout << "You may use items ";
-      for (int id = 0; id<allowableItems.size(); id++) {
-        if (id == allowableItems.size()-1) {
-          if (allowableItems.size() == 1) {
-            cout << "\"" << allowableItems[id].name << "\".";
-          } else {
-            cout << "and \"" << allowableItems[id].name << "\".";
-          }
-        } else {
-          cout << "\"" << allowableItems[id].name << "\", ";
-        }
-      }
+      itemsInList("You may use items ", allowableItems);
     }
     cout << "\n";
     //get input
