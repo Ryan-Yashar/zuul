@@ -60,6 +60,30 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
     return 0;
   }
 }
+//returns a list of the ids of all currently reachable rooms
+vector<int> roomsinone(vector<coord> roomList, coord currentRoom) {
+  vector<coord> dirs = {{0,1}, {1,0}, {-1,0}, {0,-1}};
+  coord currentDir;
+  vector<int> ret = {};
+  for (coord dir : dirs) {
+    currentDir = currentRoom+dir;
+    for (int id = 0; id<roomList.size(); id++) {
+      if (roomList[id] == currentDir) {
+        ret.push_back(id);
+        break;
+      }
+  }
+  return ret;
+}
+//returns the distance from 0 of the furthest room
+int distance(vector<coord> roomList) {
+  vector<pair<coord, int>> oldqueue;
+  vector<pair<coord, int>> newqueue = {0, 0};
+  while (true) {
+    oldqueue = newqueue;
+    //uuuu
+  }
+}
 int main() {
 
   /*
@@ -126,7 +150,13 @@ int main() {
     Enemy enemy = (inVec = vecHas(enemyRooms, id)) != -1 ? enemies[inVec+2] : enemies[0];
     roomList.push_back(Room(id, rooms[id], item, enemy, goldCounts[id]));
   }
+  
+  /*
+  ---SECTION: CREATE EXIT--
+    */
 
+  
+  
   /*
   <<<END SUPERSECTION: GENERATE GAME WORLD>>>
    */
