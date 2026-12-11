@@ -55,6 +55,9 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
   char str[10];
   intToStr(str, enemy.damage);
   cout << enemy.name << " attacked you for " << str << " damage!";
+  /*
+  TO DO: check if user has id 2 (shield) in their inventory, if so do min(damage-shielddef, min(0,damage)) instead of plain damage, and cout message
+  */
   health -= enemy.damage;
   if (health < 1) {
     return 0;
