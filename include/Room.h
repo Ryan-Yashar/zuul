@@ -6,13 +6,13 @@
 #include "Enemy.h"
 
 class Room {
-  private:
+  public:
     int id;
     coord loc;
     Item item;
     Enemy enemy;
     int gold;
-  public:
+    bool door;
     Room(int id, coord loc, Item item, Enemy enemy, int gold);
     ~Room() = default;
 };
