@@ -192,11 +192,22 @@ int main() {
     if (answer.first) {
       //if selected from inventory
       cout << inventory[answer.second].name << ": " << inventory[answer.second].description;
+      if (inventory[answer.second].type == 1 || inventory[answer.second].id == 3) {
+        //item is consumable. or its key
+        /*
+        TO DO: prompt the user if they want to use the thing and then use it if they do
+        */
+      }
     } else {
       if (answer.second == 4) {
         itemsInList("Your actions include ", actions);
         itemsInList("You can inspect items ", inventory);
       } else {
+        
+        /*
+          ---SECTION: MOVEMENT CODE---
+          */
+        
         testloc = currentloc+loctocoord[answer.second];
         for (Room room : roomslist) {
           if (room.loc == testloc) {
