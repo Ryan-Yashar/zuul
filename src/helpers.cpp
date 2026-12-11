@@ -53,11 +53,11 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
-int fixedPrompt(const char* message, vector<const char*> allowable) {
+int fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
   int max = 0;
   bool found = false;
   int id = 0;
-  for (const char* item : allowable) {
+  for (const char* item : allowableWords) {
     if (strlen(item) > max) {
       max = strlen(item);
     }
@@ -65,6 +65,33 @@ int fixedPrompt(const char* message, vector<const char*> allowable) {
   char* buffer;
   while (true) {
     cout << message;
+    //if there are word options available
+    if (allowableWords.size()>0) {
+      cout << "Valid options include ";
+      for (int id = 0; id<allowableWords.size(); id++) {
+        if (id == allowableWords.size()-1) {
+          cout << "and \"" << allowableWords[id] << "\".";
+        } else {
+          cout << "\"" << allowableWords[id] << "\", ";
+        }
+      }
+    }
+    //if there are items available
+    if (allowableItems.size()>0) {
+      if (allowableWords.size()>0) {
+        cout << " ";
+      }
+      cout << "You may use items ";
+      for (int id = 0; id<allowableItems.size(); id++) {
+        if (id == allowableItems.size()-1) {
+          cout << "and \"" << allowableItems[id].name << "\".";
+        } else {
+          cout << "\"" << allowableItems[id].name << "\", ";
+        }
+      }
+    }
+    cout << "\n";
+    //get input
     get(buffer, max);
     capitalizeInput(buffer);
     found = false;
