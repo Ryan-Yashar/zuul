@@ -53,10 +53,9 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
-int fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
+//returns which vec to draw the return from and what the loc in the vec is
+pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
   int max = 0;
-  bool found = false;
-  int id = 0;
   for (const char* item : allowableWords) {
     if (strlen(item) > max) {
       max = strlen(item);
@@ -94,14 +93,23 @@ int fixedPrompt(const char* message, vector<const char*> allowableWords, vector<
     //get input
     get(buffer, max);
     capitalizeInput(buffer);
-    found = false;
-    for (int id : allowable) {
-      if (!strcmp(buffer, allowable[id])) {
+    int id = 0;
+    bool found = false;
+    bool which = 0;
+    for (id=0; id<allowableWords.size(); id++) {
+      if (!strcmp(buffer, allowableWords[id])) {
         found = true;
+        which = 0;
+        break;
+    }
+    for (id=0; id<allowableItems.size(); id++) {
+      if (!strcmp(buffer, allowableItems[id].name)) {
+        found = true;
+        which = 1;
         break;
     }
     if (found) {
-      return id;
+      return {which, id};
     } else {
       cout << "Error: command not found. Try again.\n";
     }
