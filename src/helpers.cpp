@@ -81,24 +81,6 @@ bool useItem(char* valuetoprint) {
     }
   }
 }
-const char* getName(const char* name) {return name;}
-const char* getName(Item item) {return item.name;}
-//does not work with 0 items case
-template <typename T>
-void itemsInList(const char* description, vector<T> itemsList) {
-  cout << description;
-  for (int id = 0; id<itemsList.size(); id++) {
-    if (id == itemsList.size()-1) {
-      if (itemsList.size() == 1) {
-        cout << "\"" << getName(itemsList[id]) << "\".";
-      } else {
-        cout << "and \"" << getName(itemsList[id]) << "\".";
-      }
-    } else {
-      cout << "\"" << getName(itemsList[id]) << "\", ";
-    }
-  }
-}
 //returns which vec to draw the return from and what the loc in the vec is
 pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
   while (true) {
