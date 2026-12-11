@@ -14,6 +14,23 @@ int vecHas(const vector<T>& vec, T item) {
   }
   return -1;
 }
+const char* getName(const char* name) {return name;}
+const char* getName(Item item) {return item.name;}
+//does not work with 0 items case
+void itemsInList(const char* description, vector<T> itemsList) {
+  cout << description;
+  for (int id = 0; id<itemsList.size(); id++) {
+    if (id == itemsList.size()-1) {
+      if (itemsList.size() == 1) {
+        cout << "\"" << getName(itemsList[id]) << "\".";
+      } else {
+        cout << "and \"" << getName(itemsList[id]) << "\".";
+      }
+    } else {
+      cout << "\"" << getName(itemsList[id]) << "\", ";
+    }
+  }
+}
 void capitalizeInput(char* input);
 //gets string of n size from cin without blowing things up
 void get(char* buffer, size_t size);
