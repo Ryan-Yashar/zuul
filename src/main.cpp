@@ -104,7 +104,10 @@ int main() {
     Enemy("Skeleton", 1, 25, 5, "The only difference between this and a Zombie is the helpful nametag this Skeleton wears."),
     Enemy("Zombie", 0, 25, 5, "Employed by BrainCorp to harvest your brain. Underpaid.")
   };
-  const int PLAYER_HP = 100;
+  int player_health = 100;
+  int gold = 0;
+  vector<Item> inventory = {items[1]}; //start with big stick
+  coord currentLoc = {0,0};
 
   /*
   ---SECTION: GENERATE ROOM LOCATIONS---
@@ -131,5 +134,57 @@ int main() {
   /*
   <<<BEGIN SUPERSECTION: PROMPT FOR USER TURN>>>
    */
+  cout << "You are trapped in a dungeon. This is bad. People trapped in dungeons tend not to be happy. Leave the dungeon.\n";
+  vector<const char*> actions = {"NORTH", "EAST", "WEST", "SOUTH", "HELP"};
+  vector<coord> loctocoord = {{0,1}, {1,0}, {-1,0}, {0,-1}};
+  pair<bool, int> answer;
+  coord testloc;
+  bool found = false;
+  bool fightResult;
+  char[50] goldCount;
+  while (true) {
+    answer = fixedPrompt("What will you do? ", actions, inventory);
+    if (answer.first) {
+      //if selected from inventory
+      cout << inventory[answer.second].name << ": " << inventory[answer.second].description;
+    } else {
+      if (answer.second == 4) {
+        itemsInList("Your actions include ", actions);
+        itemsInList("You can inspect items ", inventory);
+      } else {
+        testloc = currentloc+loctocoord[answer.second];
+        for (Room room : roomslist) {
+          if (room.loc == testloc) {
+            found = true;
+            currentloc = room.loc;
+            //check if there's a scary monster
+            if (room.enemy != -1) {
+              fightResult = fight(enemies[room.enemy], player_health, inventory);
+              if (fightResult) {
+                cout << "good job u win";
+              } else {
+                cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
+                return 0;
+              }
+            }
+            //add gold
+            if (room.gold > 0) {
+              intToStr(goldCount, room.gold);
+              cout << "You got " << goldCount << " gold!\n";
+              gold += room.gold;
+              room.gold = 0;
+            }
+            //check if theres stuff in room
+            if (room.item != -1) {
+              cout << "You got " << items[room.item].name << "!\n";
+              inventory.push_back(items[room.item]);
+              room.item = -1;
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
   return 0;
 }
