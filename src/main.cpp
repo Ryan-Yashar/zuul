@@ -208,9 +208,26 @@ int main() {
       cout << inventory[answer.second].name << ": " << inventory[answer.second].description;
       if (inventory[answer.second].type == 1 || inventory[answer.second].id == 3) {
         //item is consumable. or its key
-        /*
-        TO DO: prompt the user if they want to use the thing and then use it if they do
-        */
+        if (useItem(inventory[answer.second].name)) {
+          if (inventory[answer.second].id == 3) {
+            if (currentRoom.door) {
+              cout << "You opened the door and won. You were happy forever and ever. Congratulations.";
+              return 0;
+            } else {
+              cout << "You used the key. Unfortunately, this room doesn't contain a door. The key is now gone and you can't escape the dungeon. You wander the dungeon forever and ever and are very sad. The end.";
+              return 0;
+            }
+          } else {
+            char str[50];
+            intToStr(str, -inventory[answer.second].damage);
+            cout << "You used the " << inventory[answer.second].name << ", healing you for " << str << " health!";
+            health -= inventory[answer.second].damage;
+            if (health < 1) {
+              cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
+              return 0;
+            }
+          }
+        }
       }
     } else {
       if (answer.second == 4) {
@@ -231,7 +248,7 @@ int main() {
             if (room.enemy != -1) {
               fightResult = fight(enemies[room.enemy], player_health, inventory);
               if (fightResult) {
-                cout << "good job u win";
+                cout << "good job u win\n";
               } else {
                 cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
                 return 0;
