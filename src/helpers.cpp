@@ -53,17 +53,22 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
-void itemsInList(const char* description, vector<Item> itemsList) {
+
+const char* getName(const char* name) {return name;}
+const char* getName(Item item) {return item.name;}
+//does not work with 0 items case
+template <typename T>
+void itemsInList(const char* description, vector<T> itemsList) {
   cout << description;
   for (int id = 0; id<itemsList.size(); id++) {
     if (id == itemsList.size()-1) {
       if (itemsList.size() == 1) {
-        cout << "\"" << itemsList[id].name << "\".";
+        cout << "\"" << getName(itemsList[id]) << "\".";
       } else {
-        cout << "and \"" << itemsList[id].name << "\".";
+        cout << "and \"" << getName(itemsList[id]) << "\".";
       }
     } else {
-      cout << "\"" << itemsList[id].name << "\", ";
+      cout << "\"" << getName(itemsList[id]) << "\", ";
     }
   }
 }
@@ -73,18 +78,7 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
     cout << message;
     //if there are word options available
     if (allowableWords.size()>0) {
-      cout << "Valid options include ";
-      for (int id = 0; id<allowableWords.size(); id++) {
-        if (id == allowableWords.size()-1) {
-          if (allowableWords.size() == 1) {
-            cout << "\"" << allowableWords[id] << "\".";
-          } else {
-            cout << "and \"" << allowableWords[id] << "\".";
-          }
-        } else {
-          cout << "\"" << allowableWords[id] << "\", ";
-        }
-      }
+      itemsInList("Valid options include ", allowableWords);
     }
     //if there are items available
     if (allowableItems.size()>0) {
