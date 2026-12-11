@@ -55,13 +55,6 @@ void get(char* buffer, size_t size) {
 }
 //returns which vec to draw the return from and what the loc in the vec is
 pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems) {
-  int max = 0;
-  for (const char* item : allowableWords) {
-    if (strlen(item) > max) {
-      max = strlen(item);
-    }
-  }
-  char* buffer;
   while (true) {
     cout << message;
     //if there are word options available
@@ -69,7 +62,11 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
       cout << "Valid options include ";
       for (int id = 0; id<allowableWords.size(); id++) {
         if (id == allowableWords.size()-1) {
-          cout << "and \"" << allowableWords[id] << "\".";
+          if (allowableWords.size() == 1) {
+            cout << "\"" << allowableWords[id] << "\".";
+          } else {
+            cout << "and \"" << allowableWords[id] << "\".";
+          }
         } else {
           cout << "\"" << allowableWords[id] << "\", ";
         }
@@ -83,7 +80,11 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
       cout << "You may use items ";
       for (int id = 0; id<allowableItems.size(); id++) {
         if (id == allowableItems.size()-1) {
-          cout << "and \"" << allowableItems[id].name << "\".";
+          if (allowableItems.size() == 1) {
+            cout << "\"" << allowableItems[id].name << "\".";
+          } else {
+            cout << "and \"" << allowableItems[id].name << "\".";
+          }
         } else {
           cout << "\"" << allowableItems[id].name << "\", ";
         }
@@ -91,7 +92,19 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
     }
     cout << "\n";
     //get input
-    get(buffer, max);
+    int max = 0;
+    for (const char* item : allowableWords) {
+      if (strlen(item) > max) {
+        max = strlen(item);
+      }
+    }
+    for (int id=0; id<allowableItems.size(); id++) {
+      if (strlen(allowableItems[id].name) > max) {
+        max = strlen(allowableItems[id].name);
+      }
+    }
+    char buffer[max+1];
+    get(buffer, max+1);
     capitalizeInput(buffer);
     int id = 0;
     bool found = false;
@@ -101,12 +114,15 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
         found = true;
         which = 0;
         break;
+      }
     }
-    for (id=0; id<allowableItems.size(); id++) {
-      if (!strcmp(buffer, allowableItems[id].name)) {
+    for (int itemID=0; itemID<allowableItems.size(); itemID++) {
+      if (!strcmp(buffer, allowableItems[itemID].name)) {
+        id=itemID;
         found = true;
         which = 1;
         break;
+      }
     }
     if (found) {
       return {which, id};
