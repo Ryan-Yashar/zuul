@@ -60,7 +60,27 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
-
+//from classes assignment so a lot of the var names are weird
+bool useItem(char* valuetoprint) {
+  while (true) {
+    char correct;
+    while (correct != 'y' && correct != 'n') {
+      cout << "Do you want to use the " << valuetoprint << "? (y/n)";
+      cin.get(correct);
+      if (correct != '\n') {
+        while (cin.get() != '\n') {}
+      }
+      if (correct == 'y') {
+        return true;
+      } else if (correct == 'n') {
+        cout << "Retrying...\n";
+        return false;
+      } else {
+        cout << "You must enter y or n.\n";
+      }
+    }
+  }
+}
 const char* getName(const char* name) {return name;}
 const char* getName(Item item) {return item.name;}
 //does not work with 0 items case
