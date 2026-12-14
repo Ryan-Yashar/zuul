@@ -15,26 +15,30 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
     //YOUR TURN
     switch(fixedPrompt("What will you do? ", actions, {}).second) {
       case 0:
-        int maxDamage = 0;
-        for (Item item: inventory) {
-          if (item.type == 0 && item.damage > maxDamage) {
-            maxDamage = item.damage;
+        {
+          int maxDamage = 0;
+          for (Item item: inventory) {
+            if (item.type == 0 && item.damage > maxDamage) {
+              maxDamage = item.damage;
+            }
           }
+          cout << "Attacked " << enemy.name << " for " << maxDamage << " damage!\n";
+          enemy.hp -= maxDamage;
         }
-        cout << "Attacked " << enemy.name << " for " << maxDamage << " damage!\n";
-        enemy.hp -= maxDamage;
         break;
       case 1:
-        int choice = fixedPrompt("What item will you choose? ", {}, inventory).second;
-        if (inventory[choice].type != 1) {
-          cout << "You looked at the " << inventory[choice].name << ". Nothing happened.\n";
-        } else {
-          cout << "You used the " << inventory[choice].name << ", healing you for " << (-inventory[choice].damage) << "health points!\n";
-          health -= inventory[choice].damage;
-          if (health > 100) {
-            health = 100;
+        {
+          int choice = fixedPrompt("What item will you choose? ", {}, inventory).second;
+          if (inventory[choice].type != 1) {
+            cout << "You looked at the " << inventory[choice].name << ". Nothing happened.\n";
+          } else {
+            cout << "You used the " << inventory[choice].name << ", healing you for " << (-inventory[choice].damage) << "health points!\n";
+            health -= inventory[choice].damage;
+            if (health > 100) {
+              health = 100;
+            }
+            inventory.erase(inventory.begin()+choice);
           }
-          inventory.erase(inventory.begin()+choice);
         }
         break;
       case 2:
@@ -106,10 +110,7 @@ int furthest(vector<Room> roomList) {
       }
     }
   }
-  for (int i=0; i<roomList.size(); i++) {
-    if (roomList[i].loc == currentMax.first)
-  }
-  return vecHas(roomList, currentMax.first);
+  return vecHas(roomToCoord(roomList), currentMax.first);
 }
 int main() {
 
@@ -172,9 +173,9 @@ int main() {
   int inVec;
   for (int id=0; id<25; id++) {
     //returns the next item in the item vector if this particular room contains an item, otherwise returns the first item in the vector which is "Empty". skips BigStick because we start with that
-    Item item = (inVec = vecHas(itemRooms, id)) != -1 ? items[inVec+3] : items[0];
+    int item = (inVec = vecHas(itemRooms, id)) != -1 ? (inVec+3) : 0;
     //same as previous but doesn't skip the second thing
-    Enemy enemy = (inVec = vecHas(enemyRooms, id)) != -1 ? enemies[inVec+2] : enemies[0];
+    int enemy = (inVec = vecHas(enemyRooms, id)) != -1 ? (inVec+2) : 0;
     roomList.push_back(Room(id, rooms[id], item, enemy, goldCounts[id]));
   }
   
@@ -193,6 +194,7 @@ int main() {
    */
   cout << "You are trapped in a dungeon. This is bad. People trapped in dungeons tend not to be happy. Leave the dungeon.\n";
   vector<const char*> actions = {"NORTH", "EAST", "WEST", "SOUTH", "HELP"};
+  //Takes an integer index from vector<const char*> actions and returns a coordinate. confusingly named so that i can later stare at my code wondering if i have any braincells left (which is what i ended up doing. that's what the comment here is for)
   vector<coord> loctocoord = {{0,1}, {1,0}, {-1,0}, {0,-1}};
   pair<bool, int> answer;
   coord testloc;
@@ -207,7 +209,8 @@ int main() {
         //item is consumable. or its key
         if (useItem(inventory[answer.second].name)) {
           if (inventory[answer.second].id == 3) {
-            if (currentRoom.door) {
+            //roomList[vecHas(roomToCoord(roomList), currentLoc)] returns current room given a location. maybe i should make a function to do it more efficiently? ..nah
+            if ((roomList[vecHas(roomToCoord(roomList), currentLoc)]).door) {
               cout << "You opened the door and won. You were happy forever and ever. Congratulations.";
               return 0;
             } else {
@@ -234,11 +237,11 @@ int main() {
           ---SECTION: MOVEMENT CODE---
           */
         
-        testloc = currentloc+loctocoord[answer.second];
+        testloc = currentLoc+loctocoord[answer.second];
         for (Room room : roomList) {
           if (room.loc == testloc) {
             found = true;
-            currentloc = room.loc;
+            currentLoc = room.loc;
             //check if there's a scary monster
             if (room.enemy != -1) {
               fightResult = fight(enemies[room.enemy], health, inventory);

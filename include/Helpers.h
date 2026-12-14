@@ -16,6 +16,9 @@ int vecHas(const vector<T>& vec, T item) {
   }
   return -1;
 }
+
+vector<coord> roomToCoord(const vector<Room>& roomList);
+
 inline const char* getName(const char* name) {return name;}
 inline const char* getName(const Item& item) {return item.name;}
 //does not work with 0 items case

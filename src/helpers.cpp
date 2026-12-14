@@ -60,6 +60,14 @@ void get(char* buffer, size_t size) {
   cin.clear();
   while (cin.get() != '\n') {}
 }
+//takes a vector of rooms and turns it into a vector of room locations
+vector<coord> roomToCoord(const vector<Room>& roomList) {
+  vector<coord> coordsList;
+  for (Room room : roomList) {
+    coordsList.push_back(room.loc);
+  }
+  return coordsList;
+}
 //from classes assignment so a lot of the var names are weird
 bool useItem(const char* valuetoprint) {
   while (true) {
