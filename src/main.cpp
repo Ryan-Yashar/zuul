@@ -198,7 +198,6 @@ int main() {
   vector<coord> loctocoord = {{0,1}, {1,0}, {-1,0}, {0,-1}};
   pair<bool, int> answer;
   coord testloc;
-  bool found = false;
   bool fightResult;
   while (true) {
     answer = fixedPrompt("What will you do? ", actions, inventory);
@@ -229,8 +228,16 @@ int main() {
       }
     } else {
       if (answer.second == 4) {
-        itemsInList("Your actions include ", actions);
-        cout << "\n";
+        cout << "Your actions include ";
+        for (int i = 0; i<loctocoord.size(); i++) {
+          for (Room room : roomList) {
+            if (room.loc == loctocoord[i]) {
+              cout << actions[i] << ", ";
+              break;
+            }
+          }
+        }
+        cout << ", and HELP.\n";
         itemsInList("You can inspect items ", inventory);
         cout << "\n";
       } else {
@@ -239,34 +246,37 @@ int main() {
           ---SECTION: MOVEMENT CODE---
           */
         
-        testloc = currentLoc+loctocoord[answer.second];
-        for (Room room : roomList) {
-          if (room.loc == testloc) {
-            found = true;
-            currentLoc = room.loc;
-            //check if there's a scary monster
-            if (room.enemy != 0) {
-              fightResult = fight(enemies[room.enemy], health, inventory);
-              if (fightResult) {
-                cout << "good job u win\n";
-              } else {
-                cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
-                return 0;
+        {
+          testloc = currentLoc+loctocoord[answer.second];
+          bool found = false;
+          for (Room room : roomList) {
+            if (room.loc == testloc) {
+              found = true;
+              currentLoc = room.loc;
+              //check if there's a scary monster
+              if (room.enemy != 0) {
+                fightResult = fight(enemies[room.enemy], health, inventory);
+                if (fightResult) {
+                  cout << "good job u win\n";
+                } else {
+                  cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
+                  return 0;
+                }
               }
+              //add gold
+              if (room.gold > 0) {
+                cout << "You got " << room.gold << " gold!\n";
+                gold += room.gold;
+                room.gold = 0;
+              }
+              //check if theres stuff in room
+              if (room.item != 0) {
+                cout << "You got " << items[room.item].name << "!\n";
+                inventory.push_back(items[room.item]);
+                room.item = -1;
+              }
+              break;
             }
-            //add gold
-            if (room.gold > 0) {
-              cout << "You got " << room.gold << " gold!\n";
-              gold += room.gold;
-              room.gold = 0;
-            }
-            //check if theres stuff in room
-            if (room.item != 0) {
-              cout << "You got " << items[room.item].name << "!\n";
-              inventory.push_back(items[room.item]);
-              room.item = -1;
-            }
-            break;
           }
         }
       }
