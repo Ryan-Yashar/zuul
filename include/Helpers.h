@@ -21,6 +21,7 @@ vector<coord> roomToCoord(const vector<Room>& roomList);
 
 inline const char* getName(const char* name) {return name;}
 inline const char* getName(const Item& item) {return item.name;}
+void capitalizeInput(char* input);
 //does not work with 0 items case
 template <typename T>
 void itemsInList(const char* description, vector<T> itemsList) {
@@ -37,7 +38,6 @@ void itemsInList(const char* description, vector<T> itemsList) {
     }
   }
 }
-void capitalizeInput(char* input);
 //gets string of n size from cin without blowing things up
 void get(char* buffer, size_t size);
 bool useItem(const char* valuetoprint);

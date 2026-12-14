@@ -204,7 +204,7 @@ int main() {
     answer = fixedPrompt("What will you do? ", actions, inventory);
     if (answer.first) {
       //if selected from inventory
-      cout << inventory[answer.second].name << ": " << inventory[answer.second].description;
+      cout << inventory[answer.second].name << ": " << inventory[answer.second].description << "\n";
       if (inventory[answer.second].type == 1 || inventory[answer.second].id == 3) {
         //item is consumable. or its key
         if (useItem(inventory[answer.second].name)) {
@@ -230,7 +230,9 @@ int main() {
     } else {
       if (answer.second == 4) {
         itemsInList("Your actions include ", actions);
+        cout << "\n";
         itemsInList("You can inspect items ", inventory);
+        cout << "\n";
       } else {
         
         /*
@@ -243,7 +245,7 @@ int main() {
             found = true;
             currentLoc = room.loc;
             //check if there's a scary monster
-            if (room.enemy != -1) {
+            if (room.enemy != 0) {
               fightResult = fight(enemies[room.enemy], health, inventory);
               if (fightResult) {
                 cout << "good job u win\n";
@@ -259,7 +261,7 @@ int main() {
               room.gold = 0;
             }
             //check if theres stuff in room
-            if (room.item != -1) {
+            if (room.item != 0) {
               cout << "You got " << items[room.item].name << "!\n";
               inventory.push_back(items[room.item]);
               room.item = -1;

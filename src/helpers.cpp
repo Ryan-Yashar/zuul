@@ -131,7 +131,10 @@ pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWo
       }
     }
     for (int itemID=0; itemID<allowableItems.size(); itemID++) {
-      if (!strcmp(buffer, allowableItems[itemID].name)) {
+      char item[sizeof(allowableItems[itemID].name)];
+      strcpy(item, allowableItems[itemID].name);
+      capitalizeInput(item);
+      if (!strcmp(buffer, item)) {
         id=itemID;
         found = true;
         which = 1;
