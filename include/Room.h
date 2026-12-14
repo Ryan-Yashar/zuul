@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Common.h"
-#include "Helpers.h"
-#include "Item.h"
-#include "Enemy.h"
 
 class Room {
   public:

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Common.h"
-#include "Helpers.h"
 
 class Enemy {
   public:
