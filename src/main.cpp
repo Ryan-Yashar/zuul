@@ -18,26 +18,23 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
         int maxDamage = 0;
         for (Item item: inventory) {
           if (item.type == 0 && item.damage > maxDamage) {
-            maxDamage = item.damage
+            maxDamage = item.damage;
           }
         }
-        char str[25];
-        intToStr(str, maxDamage);
-        cout << "Attacked " << enemy.name << " for " << str << " damage!\n";
-        enemy.health -= maxDamage;
+        cout << "Attacked " << enemy.name << " for " << maxDamage << " damage!\n";
+        enemy.hp -= maxDamage;
         break;
       case 1:
         int choice = fixedPrompt("What item will you choose? ", {}, inventory).second;
         if (inventory[choice].type != 1) {
           cout << "You looked at the " << inventory[choice].name << ". Nothing happened.\n";
         } else {
-          intToStr(str, -inventory[choice].damage);
-          cout << "You used the " << inventory[choice].name << ", healing you for " << str << "health points!\n";
+          cout << "You used the " << inventory[choice].name << ", healing you for " << (-inventory[choice].damage) << "health points!\n";
           health -= inventory[choice].damage;
           if (health > 100) {
             health = 100;
           }
-          inventory.pop(choice);
+          inventory.erase(inventory.begin()+choice);
         }
         break;
       case 2:
@@ -46,32 +43,30 @@ bool fight(Enemy enemy, int& health, vector<Item>& inventory) {
       case 3:
         cout << "You tried running. You ran in place for 30 seconds. Exercise improved by 1 point!\n...unfortunately this game doesn't track your fitness.";
         break;
-  }
-  if (health < 1) {
-    return 0;
-  } else if (enemy.health < 1) {
-    return 1;
-  }
-  //OPPONENT TURN
-  char str[10];
-  intToStr(str, enemy.damage);
-  cout << enemy.name << " attacked you for " << str << " damage!";
-  foundShield = false;
-  for (Item item : inventory) {
-    if (item.id == 2) {
-      foundShield = true;
-      break;
     }
-  }
-  if (foundShield) {
-    intToStr(str, min(enemy.damage-3, min(0, enemy.damage)));
-    cout << "Shield blocked " << str << " damage!";
-    health -= min(enemy.damage-3, min(0, enemy.damage));
-  } else {
-    health -= enemy.damage;
-  }
-  if (health < 1) {
-    return 0;
+    if (health < 1) {
+      return 0;
+    } else if (enemy.hp < 1) {
+      return 1;
+    }
+    //OPPONENT TURN
+    cout << enemy.name << " attacked you for " << enemy.damage << " damage!";
+    foundShield = false;
+    for (Item item : inventory) {
+      if (item.id == 2) {
+        foundShield = true;
+        break;
+      }
+    }
+    if (foundShield) {
+      cout << "Shield blocked " << min(enemy.damage-3, min(0, enemy.damage)) << " damage!";
+      health -= min(enemy.damage-3, min(0, enemy.damage));
+    } else {
+      health -= enemy.damage;
+    }
+    if (health < 1) {
+      return 0;
+    }
   }
 }
 //returns a list of the ids of all currently reachable rooms
@@ -110,6 +105,9 @@ int furthest(vector<Room> roomList) {
         }
       }
     }
+  }
+  for (int i=0; i<roomList.size(); i++) {
+    if (roomList[i].loc == currentMax.first)
   }
   return vecHas(roomList, currentMax.first);
 }
@@ -157,7 +155,7 @@ int main() {
     Enemy("Skeleton", 1, 25, 5, "The only difference between this and a Zombie is the helpful nametag this Skeleton wears."),
     Enemy("Zombie", 0, 25, 5, "Employed by BrainCorp to harvest your brain. Underpaid.")
   };
-  int player_health = 100;
+  int health = 100;
   int gold = 0;
   vector<Item> inventory = {items[1]}; //start with big stick
   coord currentLoc = {0,0};
@@ -200,7 +198,6 @@ int main() {
   coord testloc;
   bool found = false;
   bool fightResult;
-  char[50] goldCount;
   while (true) {
     answer = fixedPrompt("What will you do? ", actions, inventory);
     if (answer.first) {
@@ -218,9 +215,7 @@ int main() {
               return 0;
             }
           } else {
-            char str[50];
-            intToStr(str, -inventory[answer.second].damage);
-            cout << "You used the " << inventory[answer.second].name << ", healing you for " << str << " health!";
+            cout << "You used the " << inventory[answer.second].name << ", healing you for " << (-inventory[answer.second].damage) << " health!";
             health -= inventory[answer.second].damage;
             if (health < 1) {
               cout << "You died. This is bad. Dead people can't escape the dungeon. As we established people in the dungeon are sad. You feel sad forever and ever. The end.\n";
@@ -240,13 +235,13 @@ int main() {
           */
         
         testloc = currentloc+loctocoord[answer.second];
-        for (Room room : roomslist) {
+        for (Room room : roomList) {
           if (room.loc == testloc) {
             found = true;
             currentloc = room.loc;
             //check if there's a scary monster
             if (room.enemy != -1) {
-              fightResult = fight(enemies[room.enemy], player_health, inventory);
+              fightResult = fight(enemies[room.enemy], health, inventory);
               if (fightResult) {
                 cout << "good job u win\n";
               } else {
@@ -256,8 +251,7 @@ int main() {
             }
             //add gold
             if (room.gold > 0) {
-              intToStr(goldCount, room.gold);
-              cout << "You got " << goldCount << " gold!\n";
+              cout << "You got " << room.gold << " gold!\n";
               gold += room.gold;
               room.gold = 0;
             }

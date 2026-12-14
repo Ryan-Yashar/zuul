@@ -4,6 +4,8 @@
 #include "Room.h"
 #include "Enemy.h"
 #include "Item.h"
+int min(int first, int second);
+void intToStr(char* buffer, int toStr);
 //check if a vector of type T contains an item of type T. if true, returns the id for where it is true, if false returns -1
 template <typename T>
 int vecHas(const vector<T>& vec, T item) {
@@ -35,4 +37,5 @@ void itemsInList(const char* description, vector<T> itemsList) {
 void capitalizeInput(char* input);
 //gets string of n size from cin without blowing things up
 void get(char* buffer, size_t size);
-int fixedPrompt(const char* message, vector<const char*> allowable);
+bool useItem(const char* valuetoprint);
+pair<bool, int> fixedPrompt(const char* message, vector<const char*> allowableWords, vector<Item> allowableItems);

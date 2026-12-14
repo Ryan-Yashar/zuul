@@ -61,7 +61,7 @@ void get(char* buffer, size_t size) {
   while (cin.get() != '\n') {}
 }
 //from classes assignment so a lot of the var names are weird
-bool useItem(char* valuetoprint) {
+bool useItem(const char* valuetoprint) {
   while (true) {
     char correct;
     while (correct != 'y' && correct != 'n') {

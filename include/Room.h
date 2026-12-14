@@ -9,10 +9,10 @@ class Room {
   public:
     int id;
     coord loc;
-    Item item;
-    Enemy enemy;
+    int item;
+    int enemy;
     int gold;
     bool door;
-    Room(int id, coord loc, Item item, Enemy enemy, int gold);
+    Room(int id, coord loc, int item, int enemy, int gold);
     ~Room() = default;
 };
