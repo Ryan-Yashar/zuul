@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Common.h"
-
+#include "Room.h"
+#include "Enemy.h"
+#include "Item.h"
 //check if a vector of type T contains an item of type T. if true, returns the id for where it is true, if false returns -1
-using coord = pair<int, int>;
-coord operator+(const coord first, const coord second);
 template <typename T>
 int vecHas(const vector<T>& vec, T item) {
   for (int itemID = 0; itemID<vec.size(); itemID++) {
@@ -14,9 +14,10 @@ int vecHas(const vector<T>& vec, T item) {
   }
   return -1;
 }
-const char* getName(const char* name) {return name;}
-const char* getName(Item item) {return item.name;}
+inline const char* getName(const char* name) {return name;}
+inline const char* getName(const Item& item) {return item.name;}
 //does not work with 0 items case
+template <typename T>
 void itemsInList(const char* description, vector<T> itemsList) {
   cout << description;
   for (int id = 0; id<itemsList.size(); id++) {

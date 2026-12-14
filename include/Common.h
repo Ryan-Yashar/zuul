@@ -11,3 +11,6 @@
 #include <cstring>
 
 using namespace std;
+
+using coord = pair<int, int>;
+coord operator+(const coord first, const coord second);
